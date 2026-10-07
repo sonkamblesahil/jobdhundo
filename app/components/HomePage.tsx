@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
+  Coffee,
   Search,
   Send,
   Instagram,
@@ -15,6 +16,7 @@ type Job = {
   slug: string;
   title: string;
   company: string;
+  logoUrl?: string;
   category: string;
   location: string;
   type: string;
@@ -94,8 +96,7 @@ export default function HomePage() {
       <header className="site-header">
         <div className="header-inner">
           <a className="brand" href="/">
-            <span>&lt;</span>job<span>code</span>
-            <b>/&gt;</b>
+            <span className="brand-name">{"{ JobDhundo.com }"}</span>
           </a>
           <button
             className="mobile-menu"
@@ -127,7 +128,7 @@ export default function HomePage() {
             ))}
           </nav>
           <div className="nav-search">
-            <Search size={17} />
+            <Search size={20} />
             <input
               value={query}
               onChange={(e) => changeQuery(e.target.value)}
@@ -167,7 +168,13 @@ export default function HomePage() {
           <div className="job-list">
             {visibleJobs.map((j) => (
               <article className="job-card" key={j.id}>
-                <div className="job-logo">{j.company.slice(0, 1)}</div>
+                <div className="job-logo">
+                  {j.logoUrl ? (
+                    <img src={j.logoUrl} alt={`${j.company} logo`} />
+                  ) : (
+                    j.company.slice(0, 1)
+                  )}
+                </div>
                 <div className="job-body">
                   <div className="job-tags">
                     <span>{j.category.toUpperCase()}</span>
@@ -237,9 +244,9 @@ export default function HomePage() {
             <p className="eyebrow">STAY IN THE LOOP</p>
             <h3>Follow the good stuff.</h3>
             <p>New roles and useful career opportunities, without the noise.</p>
-            <a href="#social">
+            {/* <a href="#social">
               Join our community <ArrowRight size={16} />
-            </a>
+            </a> */}
           </div>
           <div className="side-panel recent-panel">
             <h3>Recent posts</h3>
@@ -276,24 +283,13 @@ export default function HomePage() {
           <p className="eyebrow">YOU’RE INVITED</p>
           <h2>Keep your next move close.</h2>
         </div>
-        <div className="social-actions">
-          <a href="#social">
-            <Send size={18} /> Telegram
-          </a>
-          <a href="#social">
-            <Instagram size={18} /> Instagram
-          </a>
-          <a href="#social">
-            <Linkedin size={18} /> LinkedIn
-          </a>
-        </div>
+       
       </section>
       <footer>
         <div className="footer-main">
           <div>
             <a className="brand footer-brand" href="/">
-              <span>&lt;</span>job<span>code</span>
-              <b>/&gt;</b>
+              <span className="brand-name">{"{ JobDhundo.com }"}</span>
             </a>
             <p>
               Good work is out there. We help you find it, prepare for it and
@@ -306,20 +302,30 @@ export default function HomePage() {
             <a href="#opportunities">Internships</a>
             <a href="#opportunities">Remote jobs</a>
           </div>
-          <div>
-            <h4>Company</h4>
-            <a href="#about">About us</a>
-            <a href="#contact">Contact</a>
-            <a href="#privacy">Privacy policy</a>
-          </div>
+          
           <div>
             <h4>For teams</h4>
             <a href="/admin">Admin dashboard</a>
             <a href="#post">Post a job</a>
           </div>
+          <div className="footer-support">
+            <h4>Support the developer</h4>
+            <p>Buy me a coffee and support the developer.</p>
+            <div className="payment-details">
+              <img
+                src="https://placehold.co/160x160/png?text=QR+Code"
+                alt="Temporary QR code placeholder"
+              />
+              <div>
+                <strong>Sahil Sonkamble</strong>
+                <span>UPI / Mobile: 9404281358</span>
+              </div>
+            </div>
+            <span className="coffee-label"><Coffee size={15} /> Buy me a coffee</span>
+          </div>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 Jobcode Studio</span>
+          <span>© 2026 JobDhundo.com</span>
           <span>Built for curious careers.</span>
         </div>
       </footer>

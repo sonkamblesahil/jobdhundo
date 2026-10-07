@@ -43,7 +43,7 @@ export default function AdminLoginPage() {
       <div className="login-backdrop-glow" />
       <header className="login-header">
         <a className="brand" href="/">
-          <span>&lt;</span>job<span>code</span><b>/&gt;</b>
+          <span className="brand-name">{"{ JobDhundo.com }"}</span>
         </a>
       </header>
 

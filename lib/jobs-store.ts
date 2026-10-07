@@ -19,6 +19,7 @@ export type JobItem = {
   slug: string;
   title: string;
   company: string;
+  logoUrl?: string;
   category: string;
   location: string;
   type: string;
@@ -293,6 +294,7 @@ function normalizeJob(raw: Record<string, unknown>): JobItem {
     slug: String(raw.slug || ""),
     title: String(raw.title || ""),
     company: String(raw.company || ""),
+    logoUrl: String(raw.logoUrl || ""),
     category: String(raw.category || "Freshers"),
     location: String(raw.location || ""),
     type: String(raw.type || "Full-time"),
@@ -374,6 +376,7 @@ export async function createJob(data: Partial<JobItem>): Promise<JobItem> {
   const newJobData: Omit<JobItem, "id"> = {
     title: data.title?.trim() || "Untitled Opportunity",
     company: data.company?.trim() || "Company",
+    logoUrl: data.logoUrl?.trim() || "",
     category: data.category?.trim() || "Freshers",
     location: data.location?.trim() || "Remote",
     type: data.type?.trim() || "Full-time",

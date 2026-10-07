@@ -104,6 +104,7 @@ function getBlankJob(): JobItem {
     slug: "",
     title: "",
     company: "",
+    logoUrl: "",
     category: "Freshers",
     location: "Bengaluru · Hybrid",
     type: "Full-time · Hybrid",
@@ -569,6 +570,16 @@ export default function AdminDashboard() {
                   </label>
 
                   <label>
+                    <b>Company Logo URL:</b>
+                    <input
+                      type="url"
+                      placeholder="https://example.com/company-logo.png"
+                      value={currentJob.logoUrl || ""}
+                      onChange={(e) => updateField("logoUrl", e.target.value)}
+                    />
+                  </label>
+
+                  <label>
                     <b>Location:</b>
                     <input
                       type="text"
@@ -935,7 +946,7 @@ export default function AdminDashboard() {
                 </div>
                 <h1>{currentJob.title || "Untitled Job Listing"}</h1>
                 <div className="detail-byline">
-                  <span>By <b>Jobcode editorial</b></span>
+                  <span>By <b>Sahil Sonkamble</b></span>
                   <span>•</span>
                   <span>Published on: {currentJob.date}</span>
                 </div>
@@ -1053,8 +1064,7 @@ export default function AdminDashboard() {
       {/* Sidebar */}
       <aside className="admin-sidebar">
         <a className="brand" href="/">
-          <span>&lt;</span>job<span>code</span>
-          <b>/&gt;</b>
+          <span className="brand-name">{"{ JobDhundo.com }"}</span>
         </a>
         <div className="admin-user">
           <div className="avatar">AD</div>

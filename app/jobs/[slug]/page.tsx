@@ -23,7 +23,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ slug
       <header className="site-header">
         <div className="header-inner">
           <a className="brand" href="/">
-            <span>&lt;</span>job<span>code</span><b>/&gt;</b>
+            <span className="brand-name">{"{ JobDhundo.com }"}</span>
           </a>
           <nav className="nav-links">
             {["Home", "Freshers", "Internships", "Remote", "Experienced", "Hackathons", "Trainee"].map((item) => (
@@ -49,7 +49,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ slug
           </div>
           <h1>{job.title}</h1>
           <div className="detail-byline">
-            <span>By <b>Jobcode editorial</b></span>
+            <span>By <b>Sahil Sonkamble</b></span>
             <span>•</span>
             <span>Published on: {job.date}</span>
           </div>
@@ -124,10 +124,10 @@ export default async function JobDetailPage({ params }: { params: Promise<{ slug
           </div>
 
           <div className="author-box">
-            <div className="author-avatar">JC</div>
+            <div className="author-avatar">SS</div>
             <div>
               <p className="eyebrow">ABOUT THE AUTHOR</p>
-              <h3>Jobcode Editorial</h3>
+              <h3>Sahil Sonkamble</h3>
               <p>We curate verified tech opportunities and career insights so you can take your next career step with confidence.</p>
             </div>
           </div>
@@ -192,7 +192,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ slug
 
       <footer>
         <div className="footer-bottom">
-          <span>© 2026 Jobcode Studio</span>
+          <span>© 2026 JobDhundo.com</span>
           <span>Built for curious careers.</span>
         </div>
       </footer>
