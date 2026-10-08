@@ -100,10 +100,7 @@ export default function AdminLoginPage() {
               </div>
             </div>
 
-            <div className="credentials-hint">
-              <span>Admin Credentials:</span>
-              <code>sahilsonkamble17</code> / <code>sahilsonkamble170803</code>
-            </div>
+            
 
             <button
               type="submit"
