@@ -206,56 +206,63 @@ export default function HomePage() {
           </div>
           {filtered.length === 0 && (
             <div className="empty-state">
-              No roles match that search yet. Try another keyword.
+              {jobs.length === 0
+                ? "No opportunities listed yet. Check back soon or sign in to the Admin Workspace to publish new roles!"
+                : "No roles match that search yet. Try another keyword or category."}
             </div>
           )}
-          <div className="pagination">
-            <button
-              className="next"
-              disabled={page === 1}
-              onClick={() => goToPage(page - 1)}
-            >
-              <ArrowRight className="previous-arrow" size={15} /> Previous
-            </button>
-            {Array.from({ length: totalPages }, (_, index) => index + 1).map(
-              (pageNumber) => (
-                <button
-                  className={page === pageNumber ? "current" : ""}
-                  onClick={() => goToPage(pageNumber)}
-                  key={pageNumber}
-                  aria-label={`Go to page ${pageNumber}`}
-                  aria-current={page === pageNumber ? "page" : undefined}
-                >
-                  {pageNumber}
-                </button>
-              ),
-            )}
-            <button
-              className="next"
-              disabled={page === totalPages}
-              onClick={() => goToPage(page + 1)}
-            >
-              Next <ArrowRight size={15} />
-            </button>
-          </div>
+          {filtered.length > pageSize && (
+            <div className="pagination">
+              <button
+                className="next"
+                disabled={page === 1}
+                onClick={() => goToPage(page - 1)}
+              >
+                <ArrowRight className="previous-arrow" size={15} /> Previous
+              </button>
+              {Array.from({ length: totalPages }, (_, index) => index + 1).map(
+                (pageNumber) => (
+                  <button
+                    className={page === pageNumber ? "current" : ""}
+                    onClick={() => goToPage(pageNumber)}
+                    key={pageNumber}
+                    aria-label={`Go to page ${pageNumber}`}
+                    aria-current={page === pageNumber ? "page" : undefined}
+                  >
+                    {pageNumber}
+                  </button>
+                ),
+              )}
+              <button
+                className="next"
+                disabled={page === totalPages}
+                onClick={() => goToPage(page + 1)}
+              >
+                Next <ArrowRight size={15} />
+              </button>
+            </div>
+          )}
         </div>
         <aside className="sidebar">
           <div className="side-panel follow-panel">
             <p className="eyebrow">STAY IN THE LOOP</p>
             <h3>Follow the good stuff.</h3>
             <p>New roles and useful career opportunities, without the noise.</p>
-            {/* <a href="#social">
-              Join our community <ArrowRight size={16} />
-            </a> */}
           </div>
           <div className="side-panel recent-panel">
             <h3>Recent posts</h3>
-            {jobs.slice(0, 4).map((j) => (
-              <a href={`/jobs/${j.slug || j.id}`} key={j.id}>
-                <span>{j.title}</span>
-                <small>{j.date}</small>
-              </a>
-            ))}
+            {jobs.length > 0 ? (
+              jobs.slice(0, 4).map((j) => (
+                <a href={`/jobs/${j.slug || j.id}`} key={j.id}>
+                  <span>{j.title}</span>
+                  <small>{j.date}</small>
+                </a>
+              ))
+            ) : (
+              <p style={{ color: "var(--muted)", fontSize: "14px", marginTop: "12px" }}>
+                No recent listings yet.
+              </p>
+            )}
           </div>
           <div className="side-panel tags-panel">
             <h3>Explore by skill</h3>

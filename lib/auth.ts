@@ -7,8 +7,8 @@ const SECRET_KEY = process.env.ADMIN_SECRET_KEY || "jobcode-super-secret-admin-s
 
 export function getAdminCredentials() {
   return {
-    username: process.env.ADMIN_USERNAME || "admin",
-    password: process.env.ADMIN_PASSWORD || "admin123",
+    username: process.env.ADMIN_USERNAME || "sahilsonkamble17",
+    password: process.env.ADMIN_PASSWORD || "sahilsonkamble170803",
   };
 }
 
