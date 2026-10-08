@@ -3,7 +3,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "JobDhundo.com — Find your next opportunity",
-  description: "Curated jobs, internships and career opportunities."
+  description: "Curated jobs, internships and career opportunities.",
+  openGraph: {
+    title: "JobDhundo.com — Find your next opportunity",
+    description: "Curated jobs, internships and career opportunities.",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

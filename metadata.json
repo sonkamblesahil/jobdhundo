@@ -1,0 +1,7 @@
+{
+  "name": "JobDhundo.com — Find your next opportunity",
+  "description": "Curated jobs, internships and career opportunities.",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
