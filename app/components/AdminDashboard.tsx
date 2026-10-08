@@ -23,6 +23,9 @@ import {
   Send,
   Layers,
   Sparkles,
+  Database,
+  RefreshCw,
+  AlertTriangle,
 } from "lucide-react";
 import type { JobItem, OverviewItem, SectionItem } from "../../lib/jobs-store";
 
@@ -158,6 +161,27 @@ export default function AdminDashboard() {
   const [currentJob, setCurrentJob] = useState<JobItem>(getBlankJob());
   const [isNew, setIsNew] = useState(false);
 
+  const [dbStatus, setDbStatus] = useState<{
+    configured?: boolean;
+    connected?: boolean;
+    database?: string;
+    collections?: string[];
+    help?: string;
+    isIpBlocked?: boolean;
+    loading?: boolean;
+  }>({ loading: true });
+
+  const checkDbStatus = async () => {
+    setDbStatus((prev) => ({ ...prev, loading: true }));
+    try {
+      const res = await fetch("/api/admin/db-status");
+      const data = await res.json();
+      setDbStatus(data);
+    } catch {
+      setDbStatus({ connected: false, help: "Could not fetch database status." });
+    }
+  };
+
   const loadJobs = async () => {
     try {
       setLoading(true);
@@ -174,6 +198,7 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     loadJobs();
+    checkDbStatus();
   }, []);
 
   const showToast = (msg: string) => {
@@ -1113,6 +1138,102 @@ export default function AdminDashboard() {
             <Check size={16} /> {toastMessage}
           </div>
         )}
+
+        {/* Database Status Card */}
+        <div
+          style={{
+            background: dbStatus.connected ? "#f0fdf4" : "#fffbeb",
+            border: `1px solid ${dbStatus.connected ? "#bbf7d0" : "#fde68a"}`,
+            borderRadius: 6,
+            padding: "16px 20px",
+            marginBottom: 24,
+            display: "flex",
+            alignItems: "flex-start",
+            justifyContent: "space-between",
+            gap: 16,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
+            <div
+              style={{
+                width: 38,
+                height: 38,
+                borderRadius: "50%",
+                background: dbStatus.connected ? "#dcfce7" : "#fef3c7",
+                color: dbStatus.connected ? "#16a34a" : "#d97706",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+              }}
+            >
+              <Database size={20} />
+            </div>
+            <div>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+                <strong style={{ fontSize: 15, color: "#191919" }}>
+                  {dbStatus.loading
+                    ? "Checking MongoDB Atlas Status..."
+                    : dbStatus.connected
+                    ? `MongoDB Atlas: Connected (DB: ${dbStatus.database || "jobdhundo"})`
+                    : "MongoDB Atlas: IP Access List Setup Required"}
+                </strong>
+                <span
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 700,
+                    padding: "2px 8px",
+                    borderRadius: 12,
+                    background: dbStatus.connected ? "#22c55e" : "#f59e0b",
+                    color: "#fff",
+                  }}
+                >
+                  {dbStatus.connected ? "ACTIVE" : "PENDING NETWORK ACCESS"}
+                </span>
+              </div>
+              <p style={{ margin: 0, fontSize: 13, color: "#4b5563", lineHeight: 1.5 }}>
+                {dbStatus.connected ? (
+                  <span>
+                    Database <b>{dbStatus.database}</b> is connected with collection <b>jobs</b> active. Any listings created here are synced to your MongoDB Atlas cluster.
+                  </span>
+                ) : dbStatus.isIpBlocked ? (
+                  <span>
+                    Atlas received the connection but rejected it because the IP is not in your Atlas whitelist (<b>SSL alert 80</b>). To fix:
+                    <br />
+                    1. Open <b>cloud.mongodb.com</b> &rarr; Click <b>Network Access</b> on the left.
+                    <br />
+                    2. Click <b>+ Add IP Address</b> &rarr; Click <b>Allow Access from Anywhere (0.0.0.0/0)</b> &rarr; <b>Confirm</b>.
+                    <br />
+                    3. Click <b>Test Connection</b> on the right to verify.
+                  </span>
+                ) : (
+                  dbStatus.help || "Connecting to cluster..."
+                )}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={checkDbStatus}
+            disabled={dbStatus.loading}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              padding: "8px 14px",
+              background: "#fff",
+              border: "1px solid #d1d5db",
+              borderRadius: 4,
+              fontSize: 13,
+              fontWeight: 600,
+              cursor: "pointer",
+              whiteSpace: "nowrap",
+            }}
+          >
+            <RefreshCw size={14} />
+            {dbStatus.loading ? "Checking..." : "Test Connection"}
+          </button>
+        </div>
 
         {/* Stats */}
         <div className="stat-grid">

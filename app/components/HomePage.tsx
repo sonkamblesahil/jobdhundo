@@ -5,8 +5,6 @@ import {
   Coffee,
   Search,
   Send,
-  Instagram,
-  Linkedin,
   Menu,
   X,
 } from "lucide-react";
