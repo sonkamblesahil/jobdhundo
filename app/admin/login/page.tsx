@@ -6,7 +6,7 @@ import { Lock, User, Eye, EyeOff, ArrowRight, ShieldCheck } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [username, setUsername] = useState("sahilsonkamble17");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -70,7 +70,7 @@ export default function AdminLoginPage() {
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="sahilsonkamble17"
+                  placeholder="Enter admin username"
                   required
                   autoFocus
                 />
@@ -99,8 +99,6 @@ export default function AdminLoginPage() {
                 </button>
               </div>
             </div>
-
-            
 
             <button
               type="submit"
